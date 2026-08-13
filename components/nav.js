@@ -17,6 +17,7 @@ export function Nav() {
       </div>
       <button class="nav__hamburger" aria-label="Menu" aria-expanded="false">
         <span></span><span></span><span></span>
+        <i class="burst"></i><i class="burst"></i><i class="burst"></i><i class="burst"></i>
       </button>
     </nav>
     <div class="nav__mobile">

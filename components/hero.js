@@ -2,7 +2,7 @@ const perfil = {
   eyebrow:   'Full Stack Developer',
   nome:      'Julio Cesar',
   sobrenome: 'RIBEIRO LOPES',
-  tags:      ['Full Stack Developer', 'Salesforce Commerce Cloud', 'React', 'Next.js', 'TypeScript', 'Java', 'Spring'],
+  tags:      ['Full Stack Developer', 'React', 'Next.js', 'Salesforce Commerce Cloud', 'TypeScript', 'Java', 'Spring'],
 }
 
 const estrelas = [
@@ -26,7 +26,16 @@ export function Hero() {
         `<span style="position:absolute;border-radius:50%;background:#fff;box-shadow:0 0 6px rgba(200,210,255,0.8);width:${s.size}px;height:${s.size}px;top:${s.top}%;left:${s.left}%;animation:starBlink 2s ${s.delay}s ease-in-out infinite alternate;"></span>`
       ).join('')}
       <p class="hero__eyebrow">${perfil.eyebrow}</p>
-      <h1 class="hero__name"><span class="glow-text">${perfil.nome}</span></h1>
+      <div class="hero__badge" aria-hidden="true">
+        <div class="hero__badge-ring"></div>
+        <div class="hero__badge-coin">
+          <span class="hero__badge-face hero__badge-face--front">JL</span>
+          <span class="hero__badge-face hero__badge-face--back">
+            <img src="./assets/foto.png" alt="" />
+          </span>
+        </div>
+      </div>
+      <h1 class="hero__name"><span class="glow-text" data-text="${perfil.nome}">${perfil.nome}</span></h1>
       <p class="hero__sub">${perfil.sobrenome}</p>
       <div class="hero__tags">
         ${perfil.tags.map(t => `<span class="hero__tag">${t}</span>`).join('')}

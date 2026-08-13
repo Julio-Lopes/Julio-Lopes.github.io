@@ -7,7 +7,10 @@ const formacoes = [
 export function Formacao() {
   return `
     <section id="formacao" class="section reveal">
-      <h2 class="section__title">formação</h2>
+      <div class="section__head">
+        <p class="section__kicker"><span class="section__num">05</span>formação</p>
+        <h2 class="section__big">Formação</h2>
+      </div>
       <div class="form__list">
         ${formacoes.map(f => `
           <article class="form__item">

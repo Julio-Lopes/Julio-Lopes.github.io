@@ -12,7 +12,10 @@ const certificacoes = [
 export function Certificacoes() {
   return `
     <section id="certificacoes" class="section reveal">
-      <h2 class="section__title">certificações</h2>
+      <div class="section__head">
+        <p class="section__kicker"><span class="section__num">07</span>certificações</p>
+        <h2 class="section__big">Certificações</h2>
+      </div>
       <div class="cert__list">
         ${certificacoes.map(c => `
           <article class="cert__item">

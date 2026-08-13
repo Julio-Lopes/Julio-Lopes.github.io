@@ -28,17 +28,22 @@ const categorias = [
 export function Stack() {
   return `
     <section id="stack" class="section reveal">
-      <h2 class="section__title">stack</h2>
+      <div class="section__head">
+        <p class="section__kicker"><span class="section__num">03</span>stack</p>
+        <h2 class="section__big">Stack</h2>
+      </div>
       <div class="stack__grid">
         ${categorias.map(cat => `
-          <article class="stack__card" style="border-top-color:${cat.cor}">
-            <h3 class="stack__head" style="color:${cat.cor}">
-              <i class="ti ${cat.icon}" aria-hidden="true"></i>${cat.nome}
-            </h3>
-            <div class="stack__pills">
-              ${cat.skills.map(s => `<span class="stack__pill">${s}</span>`).join('')}
-            </div>
-          </article>
+          <div class="stack__card-wrap">
+            <article class="stack__card">
+              <h3 class="stack__head" style="color:${cat.cor}">
+                <i class="ti ${cat.icon}" aria-hidden="true"></i>${cat.nome}
+              </h3>
+              <div class="stack__pills">
+                ${cat.skills.map(s => `<span class="stack__pill">${s}</span>`).join('')}
+              </div>
+            </article>
+          </div>
         `).join('')}
       </div>
     </section>

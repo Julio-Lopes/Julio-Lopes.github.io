@@ -88,16 +88,21 @@ const stars = Array.from({ length: 130 }, () => ({
 
 // ─── Floating particles (desktop only) ────────────────────────────────────────
 if (window.innerWidth > 640) {
+  const PARTICLE_COLORS = [
+    ['rgba(124,77,255,0.6)', 'rgba(124,77,255,0.8)'],
+    ['rgba(0,229,255,0.5)',  'rgba(0,229,255,0.8)'],
+    ['rgba(255,79,216,0.5)', 'rgba(255,79,216,0.8)'],
+  ]
   function spawnParticle() {
     const p    = document.createElement('div')
     p.className = 'particle'
     const size = Math.random() * 3 + 1
-    const blue = Math.random() > 0.5
+    const [fill, glow] = PARTICLE_COLORS[Math.floor(Math.random() * PARTICLE_COLORS.length)]
     p.style.cssText = `
       width:${size}px;height:${size}px;
       left:${Math.random()*100}vw;bottom:-10px;
-      background:${blue ? 'rgba(124,77,255,0.6)' : 'rgba(0,229,255,0.5)'};
-      box-shadow:0 0 ${size*3}px ${blue ? 'rgba(124,77,255,0.8)' : 'rgba(0,229,255,0.8)'};
+      background:${fill};
+      box-shadow:0 0 ${size*3}px ${glow};
       animation-duration:${Math.random()*12+8}s;
       animation-delay:${Math.random()*5}s;
     `

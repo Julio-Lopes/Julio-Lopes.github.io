@@ -1,6 +1,6 @@
 const projetos = [
   {
-    emoji: '☕', badge: 'Java',
+    emoji: '☕', badge: 'Java', size: 'feature', wash: 'rgba(176,114,25,0.55)',
     thumb: 'linear-gradient(135deg,#080d28,rgba(176,114,25,0.25))',
     nome:  'Ecommerce-Spring-Boot-React',
     desc:  'E-commerce fullstack com autenticação JWT, catálogo com busca e filtro, carrinho persistente, painel admin e e-mails transacionais.',
@@ -9,7 +9,7 @@ const projetos = [
     demo:  '',
   },
   {
-    emoji: '🎮', badge: 'Java',
+    emoji: '🎮', badge: 'Java', size: '', wash: 'var(--pink)',
     thumb: 'linear-gradient(135deg,#080d28,rgba(185,139,255,0.25))',
     nome:  'Social-Gaming-Spring-Boot-React',
     desc:  'Rede social para gamers com feed, catálogo de jogos via RAWG, comunidades com chat em tempo real (WebSocket + Redis), recomendações por gênero, rankings e integração com Twitch.',
@@ -18,7 +18,7 @@ const projetos = [
     demo:  '',
   },
   {
-    emoji: '', badge: 'React / TS',
+    emoji: '', badge: 'React / TS', size: 'tall', wash: 'var(--cyan)',
     thumb: "url('./assets/eevee.gif') center/contain no-repeat, linear-gradient(135deg,#080d28,rgba(49,120,198,0.25))",
     nome:  'Pokedex',
     desc:  'Pokédex interativa com React e TypeScript para consulta de informações de Pokémon em tempo real utilizando a PokéAPI.',
@@ -27,7 +27,7 @@ const projetos = [
     demo:  '',
   },
   {
-    emoji: '🐍', badge: 'Python',
+    emoji: '🐍', badge: 'Python', size: '', wash: 'rgba(53,114,165,0.6)',
     thumb: 'linear-gradient(135deg,#080d28,rgba(53,114,165,0.25))',
     nome:  'Know-Your-Fan',
     desc:  'Plataforma de análise de fãs de eSports com integração à Twitch, IA (Gemini), OCR e dashboard de insights.',
@@ -36,7 +36,7 @@ const projetos = [
     demo:  '',
   },
   {
-    emoji: '💰', badge: 'React / TS',
+    emoji: '💰', badge: 'React / TS', size: '', wash: 'var(--purple2)',
     thumb: 'linear-gradient(135deg,#080d28,rgba(49,120,198,0.25))',
     nome:  'Sistema-De-Gestao-Controle-De-Gastos',
     desc:  'Sistema web fullstack para gerenciamento de despesas pessoais e categorização de transações financeiras.',
@@ -48,11 +48,14 @@ const projetos = [
 export function Projetos() {
   return `
     <section id="projetos" class="section reveal">
-      <h2 class="section__title">projetos</h2>
+      <div class="section__head">
+        <p class="section__kicker"><span class="section__num">06</span>projetos</p>
+        <h2 class="section__big">Projetos</h2>
+      </div>
       <div class="projetos__grid">
         ${projetos.map(p => `
-          <article class="proj">
-            <div class="proj__thumb" style="background:${p.thumb}">
+          <article class="proj ${p.size ? `proj--${p.size}` : ''}">
+            <div class="proj__thumb" style="background:${p.thumb};--wash:${p.wash}">
               ${p.emoji}
               <span class="proj__badge">${p.badge}</span>
             </div>

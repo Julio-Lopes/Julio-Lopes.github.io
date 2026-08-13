@@ -3,7 +3,10 @@ const GITHUB_USER = 'Julio-Lopes'
 export function Resumo() {
   return `
     <section id="resumo" class="section reveal">
-      <h2 class="section__title">resumo</h2>
+      <div class="section__head">
+        <p class="section__kicker"><span class="section__num">01</span>resumo</p>
+        <h2 class="section__big">Resumo</h2>
+      </div>
       <div class="stats">
         <div class="stats__item">
           <div class="stats__val" id="stat-repos">...</div>
