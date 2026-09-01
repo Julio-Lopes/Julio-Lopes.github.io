@@ -1,6 +1,16 @@
 const projetos = [
   {
-    emoji: '☕', badge: 'Java', size: 'feature', wash: 'rgba(176,114,25,0.55)',
+    emoji: `<img src="./assets/bilheteria.ico" alt="" style="width:56px;height:56px;object-fit:contain;border-radius:12px">`,
+    badge: 'NestJS / Next', size: 'feature', wash: 'rgba(245,158,11,0.55)',
+    thumb: 'linear-gradient(135deg,#080d28,rgba(245,158,11,0.22))',
+    nome:  'Events-and-Ticketing-Platform',
+    desc:  'Plataforma de eventos e ingressos: organizador publica eventos a partir de catálogo externo (TMDb/Ticketmaster), cliente reserva assento marcado ou pista, paga de forma simulada e recebe ingresso com QR assinado por HMAC, validado na portaria.',
+    tags:  ['TypeScript', 'NestJS', 'Next.js', 'Prisma', 'PostgreSQL', 'Docker'],
+    repo:  'https://github.com/Julio-Lopes/Events-and-Ticketing-Platform',
+    demo:  'https://events-and-ticketing-platform.vercel.app',
+  },
+  {
+    emoji: '☕', badge: 'Java', size: '', wash: 'rgba(176,114,25,0.55)',
     thumb: 'linear-gradient(135deg,#080d28,rgba(176,114,25,0.25))',
     nome:  'Ecommerce-Spring-Boot-React',
     desc:  'E-commerce fullstack com autenticação JWT, catálogo com busca e filtro, carrinho persistente, painel admin e e-mails transacionais.',
@@ -18,7 +28,7 @@ const projetos = [
     demo:  '',
   },
   {
-    emoji: '', badge: 'React / TS', size: 'tall', wash: 'var(--cyan)',
+    emoji: '', badge: 'React / TS', size: '', wash: 'var(--cyan)',
     thumb: "url('./assets/eevee.gif') center/contain no-repeat, linear-gradient(135deg,#080d28,rgba(49,120,198,0.25))",
     nome:  'Pokedex',
     desc:  'Pokédex interativa com React e TypeScript para consulta de informações de Pokémon em tempo real utilizando a PokéAPI.',
