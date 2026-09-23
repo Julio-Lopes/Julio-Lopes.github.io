@@ -10,6 +10,16 @@ const projetos = [
     demo:  'https://events-and-ticketing-platform.vercel.app',
   },
   {
+    emoji: `<img src="./assets/icone_wl.jpg" alt="" style="width:600px;object-fit:contain;border-radius:12px">`,
+    badge: 'Fastify / Next', size: 'feature', wash: 'rgba(139,92,246,0.55)',
+    thumb: 'linear-gradient(135deg,#080d28,rgba(139,92,246,0.22))',
+    nome:  'Watchlist',
+    desc:  'Plataforma para acompanhar e avaliar filmes, séries e animes (TMDB + API de animes): biblioteca pessoal, diário, coleções, avaliações, rankings, calendário de lançamentos, estatísticas, badges e um "Wrapped" anual, com perfis públicos, feed de atividade e jobs diários em processo separado.',
+    tags:  ['TypeScript', 'Fastify', 'Next.js', 'Drizzle', 'PostgreSQL', 'Turborepo'],
+    repo:  'https://github.com/Julio-Lopes/watchlist',
+    demo:  'https://watchlist.jcrldev.com',
+  },
+  {
     emoji: '☕', badge: 'Java', size: '', wash: 'rgba(176,114,25,0.55)',
     thumb: 'linear-gradient(135deg,#080d28,rgba(176,114,25,0.25))',
     nome:  'Ecommerce-Spring-Boot-React',
@@ -43,15 +53,6 @@ const projetos = [
     desc:  'Plataforma de análise de fãs de eSports com integração à Twitch, IA (Gemini), OCR e dashboard de insights.',
     tags:  ['Python', 'Streamlit', 'Gemini', 'PostgreSQL'],
     repo:  'https://github.com/Julio-Lopes/Know-Your-Fan',
-    demo:  '',
-  },
-  {
-    emoji: '💰', badge: 'React / TS', size: '', wash: 'var(--purple2)',
-    thumb: 'linear-gradient(135deg,#080d28,rgba(49,120,198,0.25))',
-    nome:  'Sistema-De-Gestao-Controle-De-Gastos',
-    desc:  'Sistema web fullstack para gerenciamento de despesas pessoais e categorização de transações financeiras.',
-    tags:  ['React', '.NET', 'MySQL', 'JWT'],
-    repo:  'https://github.com/Julio-Lopes/Sistema-De-Gestao-Controle-De-Gastos',
     demo:  '',
   },
 ]
