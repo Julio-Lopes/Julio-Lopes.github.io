@@ -2,27 +2,236 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Julio Cesar Ribeiro Lopes — Frontend Developer | Salesforce Commerce Cloud (SFCC) | React | Next.js | TypeScript" />
-  <title>Julio Cesar Ribeiro Lopes · Frontend Developer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Julio Cesar Ribeiro Lopes · Full Stack Developer</title>
+  <meta name="description" content="Julio Cesar Ribeiro Lopes — Full Stack Developer | Salesforce Commerce Cloud (SFCC) | React | Next.js | TypeScript" />
+  <meta property="og:title" content="Julio Cesar Ribeiro Lopes · Full Stack Developer" />
+  <meta property="og:description" content="Full Stack Developer | Salesforce Commerce Cloud (SFCC) | React | Next.js | TypeScript" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://julio-lopes.github.io/" />
+  <meta property="og:image" content="https://julio-lopes.github.io/assets/foto.png" />
+  <meta name="theme-color" content="#f3efe6" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f3efe6'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%233B3F8F' opacity='.85'/%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&family=Inter:wght@300;400;500&family=Fraunces:ital,wght@1,400;1,500;1,600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.7.0/dist/tabler-icons.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Karla:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <script>
+    // Aplica tema salvo antes da pintura para evitar flash.
+    try {
+      var th = localStorage.getItem('jl-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day')
+      document.documentElement.dataset.theme = th
+    } catch (e) {}
+  </script>
 </head>
 <body>
-  <canvas id="canvas-bg"></canvas>
-  <div class="blob blob1"></div>
-  <div class="blob blob2"></div>
-  <div class="blob blob3"></div>
-  <div class="grid-overlay"></div>
-  <div class="circuit-overlay"></div>
-  <div class="noise-overlay"></div>
-  <div class="scanlines"></div>
-  <div class="mouse-glow" id="mouseGlow"></div>
-  <div id="app"></div>
-  <script type="module" src="main.js"></script>
+  <!-- Filtros SVG: borda de tinta, papel, tremor -->
+  <svg aria-hidden="true" width="0" height="0" style="position:absolute">
+    <defs>
+      <filter id="jl-bleed" x="-25%" y="-25%" width="150%" height="150%"><feTurbulence type="fractalNoise" baseFrequency="0.011" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="70" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="1.4"/></filter>
+      <filter id="jl-rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="22" xChannelSelector="R" yChannelSelector="G"/></filter>
+      <filter id="jl-wobble"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="1" seed="11" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.5"/></filter>
+      <filter id="jl-paper"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="2"/><feColorMatrix type="saturate" values="0"/></filter>
+    </defs>
+  </svg>
+  <svg class="grain" aria-hidden="true"><rect width="100%" height="100%" filter="url(#jl-paper)"/></svg>
+  <div id="drops" class="drops" aria-hidden="true"></div>
+
+  <a href="#main" class="skip" data-t="skip"></a>
+
+  <!-- NAV -->
+  <nav class="nav" aria-label="Principal">
+    <div class="nav__in">
+      <a href="#top" class="nav__logo" aria-label="Julio Lopes — início">Julio Lopes</a>
+      <ul class="nav__links" id="nav-links"></ul>
+      <div class="nav__tools">
+        <span class="palette" id="palette" role="img">
+          <span style="background:var(--ink-indigo);border-radius:55% 45% 60% 40%"></span>
+          <span style="background:var(--ink-violet);border-radius:45% 55% 40% 60%"></span>
+          <span style="background:var(--ink-ochre);border-radius:60% 40% 55% 45%"></span>
+          <span style="background:var(--ink-peach);border-radius:40% 60% 45% 55%"></span>
+          <span style="background:var(--ink-teal);border-radius:50% 50% 60% 40%"></span>
+        </span>
+        <button type="button" class="tool" id="lang-btn" style="border-radius:14px 8px 16px 9px"></button>
+        <button type="button" class="tool tool--sq" id="theme-btn" style="border-radius:9px 16px 8px 14px"><span class="moon" aria-hidden="true"></span></button>
+        <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="drawer"></button>
+      </div>
+    </div>
+  </nav>
+
+  <div id="drawer" class="drawer" data-open="false" aria-hidden="true" inert>
+    <ol id="drawer-links"></ol>
+    <p class="drawer__foot"><span data-t="available"></span> · <a href="mailto:juliocrlopes4@gmail.com">juliocrlopes4@gmail.com</a></p>
+  </div>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <header id="top" data-nav="top" class="hero">
+      <canvas id="dust" aria-hidden="true"></canvas>
+      <div class="blob" data-blob aria-hidden="true" style="right:-6vw;top:8%;width:min(46vw,640px);aspect-ratio:1;--ink:var(--ink-indigo);--br:58% 42% 61% 39% / 47% 55% 45% 53%;--dur:22s"><div></div></div>
+      <div class="hero__in">
+        <div class="hero__meta">
+          <span data-t="role"></span>
+          <span>React · Next.js · TypeScript · Node.js · SFCC</span>
+        </div>
+
+        <div class="hero__mid">
+          <h1 class="hero__name">
+            <span class="sr-only">Julio Cesar Ribeiro Lopes</span>
+            <span aria-hidden="true" class="hero__line"><span style="--d:.10s">J</span><span style="--d:.16s">u</span><span style="--d:.22s">l</span><span style="--d:.28s">i</span><span style="--d:.34s">o</span></span>
+            <span aria-hidden="true" class="hero__line hero__line--ink" style="margin-left:12%"><span style="--d:.44s">C</span><span style="--d:.50s">e</span><span style="--d:.56s">s</span><span style="--d:.62s">a</span><span style="--d:.68s">r</span></span>
+            <span aria-hidden="true" class="hero__line" style="margin-left:4%"><span style="--d:.78s">R</span><span style="--d:.84s">i</span><span style="--d:.90s">b</span><span style="--d:.96s">e</span><span style="--d:1.02s">i</span><span style="--d:1.08s">r</span><span style="--d:1.14s">o</span></span>
+            <span aria-hidden="true" class="hero__line" style="margin-left:22%"><span style="--d:1.24s">L</span><span style="--d:1.30s">o</span><span style="--d:1.36s">p</span><span style="--d:1.42s">e</span><span style="--d:1.48s">s</span></span>
+          </h1>
+          <figure class="hero__photo">
+            <svg viewBox="0 0 400 500" role="img" aria-label="Foto de Julio Cesar Ribeiro Lopes">
+              <defs><mask id="jl-photo-mask"><rect x="30" y="30" width="340" height="440" rx="36" fill="#fff" filter="url(#jl-rough)"/></mask></defs>
+              <image href="assets/foto.png" x="0" y="0" width="400" height="500" preserveAspectRatio="xMidYMid slice" mask="url(#jl-photo-mask)"/>
+            </svg>
+            <p class="hero__badge"><span aria-hidden="true"></span><span data-t="available"></span></p>
+          </figure>
+        </div>
+
+        <div class="hero__foot">
+          <p class="hero__lead" data-t="heroLead"></p>
+          <div class="hero__ctas">
+            <a href="#work" class="btn btn--solid"><span data-t="cta"></span> <span aria-hidden="true">↓</span></a>
+            <a href="https://github.com/Julio-Lopes" target="_blank" rel="noopener" class="btn btn--line">GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 01 SOBRE -->
+    <section id="about" data-nav="about" class="sec" aria-labelledby="h-about">
+      <div class="blob" data-blob aria-hidden="true" style="left:-10vw;top:12%;width:min(40vw,560px);aspect-ratio:1.2;--ink:var(--ink-violet);--br:44% 56% 38% 62% / 52% 41% 59% 48%;--dur:19s;--dir:alternate-reverse"><div></div></div>
+      <div class="sec__in about">
+        <div class="about__head">
+          <div class="sec__title"><span class="sec__num">01</span><h2 id="h-about" class="rise" data-t="aboutTitle"></h2></div>
+          <svg class="stroke" aria-hidden="true" viewBox="0 0 800 14" preserveAspectRatio="none"><path d="M3 8 C 90 3, 170 12, 260 7 S 430 4, 520 8 S 690 11, 797 6" pathLength="1" vector-effect="non-scaling-stroke" style="stroke:var(--ink-violet);stroke-width:2"/></svg>
+          <p class="about__notes" data-t="aboutNotes"></p>
+        </div>
+        <ol class="notes" id="notes"></ol>
+      </div>
+    </section>
+
+    <!-- 02 STACK -->
+    <section id="stack" data-nav="stack" class="sec" aria-labelledby="h-stack">
+      <div class="blob" data-blob aria-hidden="true" style="right:-12vw;top:-6%;width:min(44vw,600px);aspect-ratio:1;--ink:var(--ink-ochre);--br:62% 38% 46% 54% / 40% 58% 42% 60%;--dur:21s"><div></div></div>
+      <div class="sec__in">
+        <div class="sec__row">
+          <div>
+            <div class="sec__title"><span class="sec__num">02</span><h2 id="h-stack" class="rise" data-t="stackTitle"></h2></div>
+            <svg class="stroke" aria-hidden="true" viewBox="0 0 800 14" preserveAspectRatio="none" style="width:min(100%,460px)"><path d="M3 6 C 120 11, 210 2, 330 7 S 520 12, 610 6 S 740 3, 797 8" pathLength="1" vector-effect="non-scaling-stroke" style="stroke:var(--ink-ochre);stroke-width:2.5"/></svg>
+          </div>
+          <p class="sec__hint" data-t="stackHint"></p>
+        </div>
+        <div class="stack">
+          <div class="stack__map" id="skill-map"></div>
+          <aside id="skill-note" class="skill-note" aria-live="polite"></aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 PROJETOS -->
+    <section id="work" data-nav="work" class="sec" aria-labelledby="h-work">
+      <div class="blob" data-blob aria-hidden="true" style="left:-14vw;top:30%;width:min(50vw,700px);aspect-ratio:1;--ink:var(--ink-peach);--br:50% 50% 38% 62% / 60% 44% 56% 40%;--dur:24s"><div></div></div>
+      <div class="sec__in">
+        <div class="sec__row" style="flex-wrap:nowrap;margin-bottom:64px">
+          <div>
+            <div class="sec__title"><span class="sec__num">03</span><h2 id="h-work" class="rise" data-t="workTitle"></h2></div>
+            <svg class="stroke" aria-hidden="true" viewBox="0 0 800 14" preserveAspectRatio="none" style="width:min(100%,420px)"><path d="M3 9 C 100 4, 220 11, 340 6 S 540 3, 640 9 S 760 10, 797 5" pathLength="1" vector-effect="non-scaling-stroke" style="stroke:var(--ink-peach);stroke-width:3"/></svg>
+          </div>
+          <p class="work__count" aria-hidden="true" id="project-count"></p>
+        </div>
+        <div class="projects" id="projects"></div>
+      </div>
+    </section>
+
+    <!-- 04 TRAJETÓRIA -->
+    <section id="experience" data-nav="experience" class="sec" aria-labelledby="h-exp">
+      <div class="blob" data-blob aria-hidden="true" style="right:-10vw;top:18%;width:min(42vw,560px);aspect-ratio:.8;--ink:var(--ink-teal);--br:40% 60% 56% 44% / 58% 38% 62% 42%;--dur:20s;--dir:alternate-reverse"><div></div></div>
+      <div class="sec__in" style="max-width:1200px">
+        <div class="sec__title"><span class="sec__num">04</span><h2 id="h-exp" class="rise" data-t="expTitle"></h2></div>
+        <svg class="stroke" aria-hidden="true" viewBox="0 0 800 14" preserveAspectRatio="none" style="width:min(100%,480px);margin-bottom:64px"><path d="M3 7 C 110 12, 200 3, 320 8 S 500 11, 600 5 S 750 4, 797 9" pathLength="1" vector-effect="non-scaling-stroke" style="stroke:var(--ink-teal);stroke-width:2.5"/></svg>
+
+        <div class="tl">
+          <span class="tl__thread" aria-hidden="true"></span>
+          <ol class="tl__jobs" id="exps"></ol>
+          <section class="tl__block" aria-labelledby="h-edu" style="padding-bottom:56px">
+            <span class="tl__node tl__node--hollow" aria-hidden="true" style="border-radius:48% 52% 40% 60%"></span>
+            <h3 id="h-edu" class="tl__h" data-t="eduTitle"></h3>
+            <ol class="rows" id="edu"></ol>
+          </section>
+          <section class="tl__block" aria-labelledby="h-cert">
+            <span class="tl__node tl__node--hollow" aria-hidden="true" style="border-radius:60% 40% 52% 48%"></span>
+            <h3 id="h-cert" class="tl__h" data-t="certTitle"></h3>
+            <ol class="rows" id="certs"></ol>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 GITHUB -->
+    <section id="github" data-nav="github" class="sec" aria-labelledby="h-gh">
+      <div class="sec__in sec__in--tight">
+        <div class="sec__row" style="align-items:baseline;margin-bottom:48px">
+          <div class="sec__title"><span class="sec__num">05</span><h2 id="h-gh" class="gh__title" data-t="ghTitle"></h2></div>
+          <p role="status" class="gh__status"><span aria-hidden="true" id="gh-dot"></span><span id="gh-status"></span></p>
+        </div>
+        <div id="gh-error" class="gh__error" hidden>
+          <p data-t="ghError"></p>
+          <div>
+            <button type="button" class="btn-sm" id="gh-retry" data-t="ghRetry"></button>
+            <a href="https://github.com/Julio-Lopes" target="_blank" rel="noopener"><span data-t="ghProfile"></span> ↗</a>
+          </div>
+        </div>
+        <dl class="gh__stats" id="gh-stats"></dl>
+        <div class="gh__cols">
+          <div class="gh__act">
+            <p class="label"><span data-t="ghActivity"></span> <span class="gh__note" id="gh-note"></span></p>
+            <div class="drops-grid" role="img" id="gh-drops"></div>
+            <p class="gh__axis"><span>−90d</span><span id="gh-today"></span></p>
+          </div>
+          <div class="gh__side">
+            <div>
+              <p class="label" data-t="ghLangs"></p>
+              <ul class="gh__langs" id="gh-langs"></ul>
+            </div>
+            <div>
+              <p class="label" data-t="ghRecent"></p>
+              <ol class="gh__recent" id="gh-recent"></ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 CONTATO -->
+    <section id="contact" data-nav="contact" class="sec" aria-labelledby="h-contact">
+      <div class="blob" data-blob aria-hidden="true" style="left:4%;top:4%;width:min(38vw,520px);aspect-ratio:1;--ink:var(--ink-peach);--br:58% 42% 61% 39% / 47% 55% 45% 53%;--dur:11s"><div></div></div>
+      <div class="blob" data-blob aria-hidden="true" style="left:30%;top:16%;width:min(30vw,420px);aspect-ratio:1;--ink:var(--ink-ochre);--br:44% 56% 38% 62% / 52% 41% 59% 48%;--dur:13s;--dir:alternate-reverse"><div></div></div>
+      <div class="blob" data-blob aria-hidden="true" style="right:-4%;top:2%;width:min(34vw,480px);aspect-ratio:1;--ink:var(--ink-teal);--br:62% 38% 46% 54% / 40% 58% 42% 60%;--dur:15s"><div></div></div>
+      <div class="blob" data-blob aria-hidden="true" style="left:52%;top:36%;width:min(24vw,340px);aspect-ratio:1;--ink:var(--ink-violet);--br:50% 50% 38% 62% / 60% 44% 56% 40%;--dur:12s;--dir:alternate-reverse"><div></div></div>
+      <div class="sec__in contact">
+        <p class="contact__kicker"><span class="sec__num">06</span><span data-t="contactKicker"></span></p>
+        <h2 id="h-contact" class="contact__title rise"></h2>
+        <div class="contact__row">
+          <p class="contact__sub" data-t="contactSub"></p>
+          <ul class="contact__links" id="contact-links"></ul>
+        </div>
+        <footer class="footer">
+          <span id="footer-copy"></span>
+          <span data-t="egg"></span>
+          <a href="#top" aria-label="Topo">↑</a>
+        </footer>
+      </div>
+    </section>
+
+  </main>
+
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>
